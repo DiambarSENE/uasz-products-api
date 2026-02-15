@@ -1,0 +1,136 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/admin/fragments :: header">
+
+</head>
+<body>
+<nav th:replace="/admin/fragments :: navbar"></nav>
+
+<h5 class="text-center">list of products</h5>
+<hr>
+<div class="container" id="app">
+    <!-- Default form subscription -->
+    <div class="card">
+        <div class="card-header">
+            <div class="tab">
+                <button class="tablinks" onclick="openTab(event, 'produit')"
+                        id="defaultOpen">list produits</button>
+                <button class="tablinks" onclick="openTab(event, 'categorie')">list categories</button>
+                <!--<button class="tablinks" onclick="openTab(event, 'album')">product pictures</button>
+                <button class="tablinks" onclick="openTab(event, 'coupon')">Coupon-discount</button>-->
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="produit" class="tabcontent">
+                <h5 class="text-center">list produit</h5>
+                <table class="table table-striped">
+                    <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">image</th>
+                        <th scope="col">nom</th>
+                        <th scope="col">description</th>
+                        <th scope="col">libele</th>
+                        <th scope="col">code barre</th>
+                        <th scope="col">reference</th>
+                        <th scope="col">unite stock</th>
+                        <th scope="col">unite de detail</th>
+                        <th scope="col">prix unite stock</th>
+                        <th scope="col">nbre article unite stock</th>
+                        <th scope="col">prix unitaire</th>
+                        <th scope="col">prix de revient</th>
+                        <th scope="col">archive</th>
+                        <th scope="col">Actions</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="product : ${products}">
+                        <th scope="row"><img alt="images" th:src="@{/static/images/${product.images}}"  style="width: 100px;height: 100px;"></th>
+
+                        <td>[[*{product.nom}]]</td>
+                        <td>[[*{product.description}]]<br>
+                        <td>[[*{product.libele}]]</td>
+                        <td>[[*{product.codeBarre}]]</td>
+                        <td>[[*{product.reference}]]</td>
+                        <td>[[*{product.uniteDetail}]]</td>
+                        <td>[[*{product.uniteStock}]]</td>
+                        <td>[[*{product.prixUniteStock}]]</td>
+                        <td>[[*{product.nbreArticleUniteStock}]]</td>
+                        <td>[[*{product.prixUnitaire}]]</td>
+                        <td>[[*{product.prixDeRevient}]]</td>
+                        <td>[[*{product.archive}]]</td>
+                        <td>
+                            <a th:href="@{/admin/updateProducts/{id}(id=${product.id})}"
+                               class="btn btn-info btn-sm mt-4">update</a>
+                        </td>
+                        <td>
+                            <a th:href="@{/admin/deleteProd/{id}(id=${product.id})}"
+                               class="btn btn-danger btn-sm mt-4">delete</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="categorie" class="tabcontent">
+                <h5 class="text-center"> list categories</h5>
+                <table class="table table-striped">
+                    <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">image</th>
+                        <th scope="col">nom</th>
+                        <th scope="col">archive</th>
+                        <th scope="col">Actions</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="categorie : ${categories}">
+                        <th scope="row"><img alt="images" th:src="@{/static/images/${product.images}}"  style="width: 100px;height: 100px;"></th>
+
+                        <td>[[*{categorie.nom}]]</td>
+                        <td>[[*{categorie.archive}]]</td>
+                        <td>
+                            <a th:href="@{/admin/updateCategorie/{id}(id=${categorie.id})}"
+                               class="btn btn-info btn-sm mt-4">update</a>
+                        </td>
+                        <td>
+                            <a th:href="@{/admin/deleteCat/{id}(id=${categorie.id})}"
+                               class="btn btn-danger btn-sm mt-4">delete</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="container">
+    <a type="button" href="/sn/uasz/v1/product-spi/admin/products"
+       class="btn btn-success btn-block">Add new product</a>
+    </div>
+<hr>
+<div th:replace="/admin/fragments :: footer"></div>
+
+<div th:replace="/admin/fragments :: script"></div>
+
+<script>
+		function openTab(evt, Name) {
+			var i, tabcontent, tablinks;
+			tabcontent = document.getElementsByClassName("tabcontent");
+			for (i = 0; i < tabcontent.length; i++) {
+				tabcontent[i].style.display = "none";
+			}
+			tablinks = document.getElementsByClassName("tablinks");
+			for (i = 0; i < tablinks.length; i++) {
+				tablinks[i].className = tablinks[i].className.replace(
+						" active", "");
+			}
+			document.getElementById(Name).style.display = "block";
+			evt.currentTarget.className += " active";
+		}
+
+		// Get the element with id="defaultOpen" and click on it
+		document.getElementById("defaultOpen").click();
+	</script>
+</body>
+</html>

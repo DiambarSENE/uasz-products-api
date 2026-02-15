@@ -1,0 +1,54 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/admin/fragments :: header">
+
+</head>
+<body>
+<nav th:replace="/admin/fragments :: navbar"></nav>
+
+<div class="container tm-mt-big tm-mb-big">
+  <div class="row">
+    <div class="col-xl-9 col-lg-10 col-md-12 col-sm-12 mx-auto">
+      <div class="tm-bg-primary-dark tm-block tm-block-h-auto">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="tm-block-title d-inline-block">Add Category</h2>
+          </div>
+        </div>
+        <form  class="tm-edit-product-form" th:action="@{/addImage}" enctype="multipart/form-data" method="POST" th:Object="${carousel}" >
+          <div class="row tm-edit-product-row">
+            <div class="col-xl-6 col-lg-6 col-md-12">
+              <div class="form-group mb-6">
+                <label for="produit">Produit</label>
+                <select class="custom-select tm-select-accounts" id="produit" name="product_id">
+                  <option selected>Select produit</option>
+                  <option th:each="produit : ${produits}" th:value="${produit.id}">[[${produit.nom}]]</option>
+                </select>
+              </div>
+
+            </div>
+            <div class="custom-file mb-4">
+              <input type="file" name="imgFile" class="custom-file-input"
+                     id="customFile"> <label class="custom-file-label"
+                                             for="customFile">Product Image</label>
+            </div>
+
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-block text-uppercase">Add image Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div th:replace="/admin/fragments :: footer"></div>
+
+<div th:replace="/admin/fragments :: script"></div>
+
+
+</body>
+</html>

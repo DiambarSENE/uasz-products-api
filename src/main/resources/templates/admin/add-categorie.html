@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/admin/fragments :: header">
+
+</head>
+<body>
+<nav th:replace="/admin/fragments :: navbar"></nav>
+
+<div class="container tm-mt-big tm-mb-big">
+  <div class="row">
+    <div class="col-xl-9 col-lg-10 col-md-12 col-sm-12 mx-auto">
+      <div class="tm-bg-primary-dark tm-block tm-block-h-auto">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="tm-block-title d-inline-block">Add Category</h2>
+          </div>
+        </div>
+            <form  class="tm-edit-product-form" th:action="@{/addCategory}" method="POST" enctype="multipart/form-data" th:Object="${category}">
+                <div class="row tm-edit-product-row">
+                    <div class="col-xl-6 col-lg-6 col-md-12">
+                        <div class="form-group mb-6">
+                            <label for="name">Category Name</label>
+                            <input id="name" name="nom" type="text" class="form-control validate" required/>
+                        </div>
+                        <div class="form-group mb-6">
+                            <label for="archive">archive</label>
+                            <input id="archive" name="archive" type="number" class="form-control validate" required/>
+                        </div>
+                    </div>
+
+                    <div class="custom-file mb-4">
+                        <input type="file" name="imgFile" class="custom-file-input"
+                               id="customFile"> <label class="custom-file-label"
+                                                       for="customFile">Product Image</label>
+                    </div>
+                </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-block text-uppercase">Add Category Now</button>
+          </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+<div th:replace="/admin/fragments :: footer"></div>
+
+<div th:replace="/admin/fragments :: script"></div>
+</body>
+</html>

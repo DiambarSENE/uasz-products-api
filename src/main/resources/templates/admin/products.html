@@ -1,0 +1,113 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="/admin/fragments :: header">
+
+</head>
+<body>
+<nav th:replace="/admin/fragments :: navbar"></nav>
+
+<div class="container mt-5">
+      <div class="row tm-content-row">
+        <div class="col-sm-12 col-md-12 col-lg-8 col-xl-8 tm-block-col">
+          <div class="tm-bg-primary-dark tm-block tm-block-products">
+            <div class="tm-product-table-container">
+              <table class="table table-hover tm-table-small tm-product-table">
+                <thead>
+                  <tr>
+                    <th scope="col">&nbsp;</th>
+                    <th scope="col">PRODUCT NAME</th>
+                    <th scope="col">libele</th>
+                    <th scope="col">prix Unitaire</th>
+                    <th scope="col">unite Stock</th>
+                    <th scope="col">nbre Article UniteStock</th>
+                    <th scope="col">prix Unite Stock</th>
+                    <th scope="col">unite Detail</th>
+                    <th scope="col">prix De Revient</th>
+                    <th scope="col">Archive</th>
+                    <th scope="col">&nbsp;</th>
+                    <th scope="col">&nbsp;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr th:each="product : ${products}">
+                    <th scope="row"><input type="checkbox" /></th>
+                    <td class="tm-product-name">[[*{product.nom}]]</td>
+                    <td>[[*{product.libele}]]</td>
+                    <td>[[*{product.prixUnitaire}]]</td>
+                    <td>[[*{product.uniteStock}]]</td>
+                    <td>[[*{product.nbreArticleUniteStock}]]</td>
+                    <td>[[*{product.prixUniteStock}]]</td>
+                    <td>[[*{product.uniteDetail}]]</td>
+                    <td>[[*{product.prixDeRevient}]]</td>
+                    <td>[[*{product.archive}]]</td>
+                    <td>
+                      <a th:href="@{/deleteProd/{id}(id=${product.id})}" class="tm-product-delete-link">
+                        <i class="far fa-trash-alt tm-product-delete-icon"></i>
+                      </a>
+                    </td>
+                    <td>
+                    <a th:href="@{/admin/edit-product/{id}(id=${product.id})}" class="tm-product-delete-link">
+                      <i class="far fa-trash-alt tm-product-delete-icon"></i>
+                    </a>
+                  </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- table container -->
+            <a
+              href="add-product"
+              class="btn btn-primary btn-block text-uppercase mb-3">Add new product</a>
+            <button class="btn btn-primary btn-block text-uppercase">
+              Delete selected products
+            </button>
+          </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-4 col-xl-4 tm-block-col">
+          <div class="tm-bg-primary-dark tm-block tm-block-product-categories">
+            <h2 class="tm-block-title">Product Categories</h2>
+            <div class="tm-product-table-container">
+              <div th:if="${size == 0}">
+                <p>Aucun produit trouve</p>
+              </div>
+              <table class="table tm-table-small tm-product-table" th:if="${size > 0}">
+                <tbody>
+                  <tr th:each="categorie : ${categories}">
+                    <td class="tm-product-name">[[*{categorie.nom}]]</td>
+                    <td class="text-center">
+                      <a th:href="@{/deleteCat/{id}(id=${categorie.id})}" class="tm-product-delete-link">
+                        <i class="far fa-trash-alt tm-product-delete-icon"></i>
+                      </a>
+                    </td>
+                    <td class="text-center">
+                      <a th:href="@{/admin/edit-categorie/{id}(id=${categorie.id})}" class="tm-product-delete-link">
+                        <i class="far fa-trash-alt tm-product-delete-icon"></i>
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- table container -->
+            <a
+                    href="add-categorie"
+                    class="btn btn-primary btn-block text-uppercase mb-3">Add new category</a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<div th:replace="/admin/fragments :: footer"></div>
+<div th:replace="/admin/fragments :: script"></div>
+    <script>
+      $(function() {
+        $(".tm-product-name").on("click", function() {
+          window.location.href = "edit-product";
+        });
+      });
+    </script>
+
+</body >
+</html>
